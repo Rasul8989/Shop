@@ -24,6 +24,9 @@ function Header() {
                 <NavLink to="/cart" className={styles.link}>
                     Cart ({cartCount})
                 </NavLink>
+                <NavLink to="/orders" className={styles.link}>
+                    Orders
+                </NavLink>
             </nav>
         </header>
     )

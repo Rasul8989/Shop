@@ -9,7 +9,7 @@ interface CartState {
 }
 
 const initialState: CartState = {
-    items: loadFromStorage<CartItem[]>(STORAGE_KEYS.cart, []),
+    items: loadFromStorage(STORAGE_KEYS.cart, []) as CartItem[],
 }
 
 const cartSlice = createSlice({

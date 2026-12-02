@@ -13,6 +13,18 @@ import {
 } from '../../features/cart/cartSlice'
 import { useGetProductsQuery } from '../../features/products/productsApi'
 import styles from './CartPage.module.css'
+import type { CartItem } from '../../types/product'
+
+interface Order {
+    id: number
+    date: string
+    name: string
+    phone: string
+    address: string
+    comment: string
+    items: CartItem[]
+    total: number
+}
 
 function CartPage() {
     const dispatch = useAppDispatch()
@@ -38,7 +50,44 @@ function CartPage() {
 
     function handleOrderSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
-        setOrderSubmitted(true)
+
+        const formData = new FormData(event.currentTarget)
+
+        const order: Order = {
+            id: Date.now(),
+            date: new Date().toLocaleString(),
+            name: String(formData.get('name')),
+            phone: String(formData.get('phone')),
+            address: String(formData.get('address')),
+            comment: String(formData.get('comment')),
+            items: items,
+            total: total,
+        }
+
+        try {
+            const savedOrders = localStorage.getItem('shop-orders')
+            const orders: Order[] = savedOrders ? JSON.parse(savedOrders) : []
+
+            orders.push(order)
+
+            localStorage.setItem('shop-orders', JSON.stringify(orders))
+
+            items.forEach(({ product }) => {
+                dispatch(removeFromCart(product.id))
+            })
+
+            setOrderSubmitted(true)
+        } catch {
+            alert('Не удалось сохранить заказ')
+        }
+    }
+    if (orderSubmitted) {
+        return (
+            <div className={styles.success}>
+                <h2>Order placed!</h2>
+                <p>Thank you for your purchase.</p>
+            </div>
+        )
     }
 
     if (items.length === 0) {
@@ -126,12 +175,6 @@ function CartPage() {
                 </strong>
             </div>
 
-            {orderSubmitted ? (
-                <div className={styles.success}>
-                    <h2>Order placed!</h2>
-                    <p>Thank you for your purchase.</p>
-                </div>
-            ) : (
                 <form className={styles.orderForm} onSubmit={handleOrderSubmit}>
                     <h2>Checkout</h2>
 
@@ -178,7 +221,6 @@ function CartPage() {
                         Place order
                     </button>
                 </form>
-            )}
         </div>
     )
 }

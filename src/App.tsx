@@ -5,6 +5,7 @@ import ProductPage from './pages/ProductPage/ProductPage'
 import CartPage from './pages/CartPage/CartPage'
 import FavoritesPage from './pages/FavoritesPage/FavoritesPage'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage'
+import OrdersPage from './pages/OrdersPage/OrdersPage'
 
 function App() {
     return (
@@ -15,6 +16,7 @@ function App() {
                 <Route path="/product/:id" element={<ProductPage />} />
                 <Route path="/cart" element={<CartPage />} />
                 <Route path="/favorites" element={<FavoritesPage />} />
+                <Route path="/orders" element={<OrdersPage />} />
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>
         </>

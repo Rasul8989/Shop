@@ -8,7 +8,7 @@ interface FavoritesState {
 }
 
 const initialState: FavoritesState = {
-    ids: loadFromStorage<number[]>(STORAGE_KEYS.favorites, []),
+    ids: loadFromStorage(STORAGE_KEYS.favorites, []) as number[],
 }
 
 const favoritesSlice = createSlice({

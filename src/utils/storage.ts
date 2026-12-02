@@ -3,19 +3,23 @@ export const STORAGE_KEYS = {
     favorites: 'shop-favorites',
 } as const
 
-export function loadFromStorage<T>(key: string, fallback: T): T {
+export function loadFromStorage(key: string, fallback: unknown): unknown {
     try {
         const raw = localStorage.getItem(key)
-        return raw ? (JSON.parse(raw) as T) : fallback
+        return raw ? JSON.parse(raw) : fallback
     } catch {
         return fallback
     }
 }
 
-export function saveToStorage<T>(key: string, value: T): void {
+export function saveToStorage(key: string, value: unknown): void {
     try {
+        if (Array.isArray(value) && value.length === 0 && key === STORAGE_KEYS.cart) {
+            localStorage.removeItem(key)
+            return
+        }
+
         localStorage.setItem(key, JSON.stringify(value))
     } catch {
-        // storage may be full or blocked, the app keeps working without saving
     }
 }
