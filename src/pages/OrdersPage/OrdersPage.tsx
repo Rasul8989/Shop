@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type { CartItem } from '../../types/product'
 import styles from './OrdersPage.module.css'
 
@@ -14,19 +14,15 @@ interface Order {
 }
 
 function OrdersPage() {
-    const [orders, setOrders] = useState<Order[]>([])
-
-    useEffect(() => {
+    const [orders] = useState<Order[]>(() => {
         try {
             const savedOrders = localStorage.getItem('shop-orders')
 
-            if (savedOrders) {
-                setOrders(JSON.parse(savedOrders))
-            }
+            return savedOrders ? JSON.parse(savedOrders) : []
         } catch {
-            setOrders([])
+            return []
         }
-    }, [])
+    })
 
     if (orders.length === 0) {
         return (

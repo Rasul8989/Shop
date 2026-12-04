@@ -21,5 +21,6 @@ export function saveToStorage(key: string, value: unknown): void {
 
         localStorage.setItem(key, JSON.stringify(value))
     } catch {
+        return
     }
 }
