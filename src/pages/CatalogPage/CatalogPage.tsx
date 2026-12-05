@@ -21,9 +21,7 @@ function CatalogPage() {
 
     const sortParam = searchParams.get('sort')
     const sort: SortOrder =
-        sortParam === 'price-asc' ||
-        sortParam === 'price-desc' ||
-        sortParam === 'rating-desc'
+        sortParam === 'price-asc' || sortParam === 'price-desc' || sortParam === 'rating-desc'
             ? sortParam
             : 'default'
 
@@ -70,16 +68,11 @@ function CatalogPage() {
     const totalPages = Math.ceil(visibleProducts.length / PRODUCTS_PER_PAGE)
 
     const currentPage =
-        Number.isInteger(pageParam) && pageParam > 0
-            ? Math.min(pageParam, totalPages || 1)
-            : 1
+        Number.isInteger(pageParam) && pageParam > 0 ? Math.min(pageParam, totalPages || 1) : 1
 
     const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE
 
-    const paginatedProducts = visibleProducts.slice(
-        startIndex,
-        startIndex + PRODUCTS_PER_PAGE,
-    )
+    const paginatedProducts = visibleProducts.slice(startIndex, startIndex + PRODUCTS_PER_PAGE)
 
     function handleReset() {
         setSearchParams({}, { replace: true })
@@ -180,19 +173,18 @@ function CatalogPage() {
                                 Previous
                             </button>
 
-                            {Array.from(
-                                { length: totalPages },
-                                (_, index) => index + 1,
-                            ).map((page) => (
-                                <button
-                                    key={page}
-                                    onClick={() => handlePageChange(page)}
-                                    className={styles.control}
-                                    disabled={currentPage === page}
-                                >
-                                    {page}
-                                </button>
-                            ))}
+                            {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+                                (page) => (
+                                    <button
+                                        key={page}
+                                        onClick={() => handlePageChange(page)}
+                                        className={styles.control}
+                                        disabled={currentPage === page}
+                                    >
+                                        {page}
+                                    </button>
+                                ),
+                            )}
 
                             <button
                                 onClick={() => handlePageChange(currentPage + 1)}

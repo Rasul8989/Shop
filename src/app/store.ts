@@ -10,8 +10,7 @@ export const store = configureStore({
         cart: cartReducer,
         favorites: favoritesReducer,
     },
-    middleware: (getDefaultMiddleware) =>
-        getDefaultMiddleware().concat(productsApi.middleware),
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(productsApi.middleware),
 })
 
 store.subscribe(() => {

@@ -1,4 +1,3 @@
-
 import { Link, useLocation } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { selectFavoriteIds, toggleFavorite } from '../../features/favorites/favoritesSlice'
@@ -27,11 +26,7 @@ function ProductCard({ product }: ProductCardProps) {
                 {isFavorite ? '♥' : '♡'}
             </button>
 
-            <Link
-                to={`/product/${product.id}`}
-                state={{ from: returnUrl }}
-                className={styles.link}
-            >
+            <Link to={`/product/${product.id}`} state={{ from: returnUrl }} className={styles.link}>
                 <img src={product.thumbnail} alt={product.title} className={styles.image} />
 
                 <div className={styles.body}>

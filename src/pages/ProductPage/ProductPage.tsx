@@ -1,4 +1,3 @@
-
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import EmptyState from '../../components/EmptyState/EmptyState'
@@ -47,11 +46,7 @@ function ProductPage() {
 
                 <div className={styles.content}>
                     <div className={styles.imageBox}>
-                        <img
-                            src={product.thumbnail}
-                            alt={product.title}
-                            className={styles.image}
-                        />
+                        <img src={product.thumbnail} alt={product.title} className={styles.image} />
                     </div>
 
                     <div className={styles.info}>

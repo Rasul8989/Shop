@@ -1,4 +1,3 @@
-
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
@@ -91,13 +90,7 @@ function CartPage() {
     }
 
     if (items.length === 0) {
-        return (
-            <EmptyState
-                message="Your cart is empty"
-                actionLabel="Go to catalog"
-                actionTo="/"
-            />
-        )
+        return <EmptyState message="Your cart is empty" actionLabel="Go to catalog" actionTo="/" />
     }
 
     return (
@@ -123,9 +116,7 @@ function CartPage() {
                             </Link>
 
                             <div className={styles.meta}>
-                                <span className={styles.price}>
-                                    ${product.price.toFixed(2)}
-                                </span>
+                                <span className={styles.price}>${product.price.toFixed(2)}</span>
                                 <span className={styles.rating}>★ {product.rating}</span>
                             </div>
                         </div>
@@ -170,57 +161,36 @@ function CartPage() {
 
             <div className={styles.summary}>
                 <span>Items: {count}</span>
-                <strong className={styles.total}>
-                    Total: ${total.toFixed(2)}
-                </strong>
+                <strong className={styles.total}>Total: ${total.toFixed(2)}</strong>
             </div>
 
-                <form className={styles.orderForm} onSubmit={handleOrderSubmit}>
-                    <h2>Checkout</h2>
+            <form className={styles.orderForm} onSubmit={handleOrderSubmit}>
+                <h2>Checkout</h2>
 
-                    <label className={styles.field}>
-                        Your name
-                        <input
-                            type="text"
-                            name="name"
-                            placeholder="Enter your name"
-                            required
-                        />
-                    </label>
+                <label className={styles.field}>
+                    Your name
+                    <input type="text" name="name" placeholder="Enter your name" required />
+                </label>
 
-                    <label className={styles.field}>
-                        Phone number
-                        <input
-                            type="tel"
-                            name="phone"
-                            placeholder="+996 555 123 456"
-                            required
-                        />
-                    </label>
+                <label className={styles.field}>
+                    Phone number
+                    <input type="tel" name="phone" placeholder="+996 555 123 456" required />
+                </label>
 
-                    <label className={styles.field}>
-                        Delivery address
-                        <input
-                            type="text"
-                            name="address"
-                            placeholder="Enter your address"
-                            required
-                        />
-                    </label>
+                <label className={styles.field}>
+                    Delivery address
+                    <input type="text" name="address" placeholder="Enter your address" required />
+                </label>
 
-                    <label className={styles.field}>
-                        Comment
-                        <textarea
-                            name="comment"
-                            placeholder="Additional information"
-                            rows={3}
-                        />
-                    </label>
+                <label className={styles.field}>
+                    Comment
+                    <textarea name="comment" placeholder="Additional information" rows={3} />
+                </label>
 
-                    <button type="submit" className={styles.submit}>
-                        Place order
-                    </button>
-                </form>
+                <button type="submit" className={styles.submit}>
+                    Place order
+                </button>
+            </form>
         </div>
     )
 }
