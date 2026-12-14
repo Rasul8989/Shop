@@ -4,7 +4,11 @@ import { selectCartCount } from '../../features/cart/cartSlice'
 import { selectFavoritesCount } from '../../features/favorites/favoritesSlice'
 import styles from './Header.module.css'
 
-function Header() {
+type HeaderProps = {
+    onLogout: () => void
+}
+
+function Header({ onLogout }: HeaderProps) {
     const cartCount = useAppSelector(selectCartCount)
     const favoritesCount = useAppSelector(selectFavoritesCount)
 
@@ -18,15 +22,22 @@ function Header() {
                 <NavLink to="/" end className={styles.link}>
                     Catalog
                 </NavLink>
+
                 <NavLink to="/favorites" className={styles.link}>
                     Favorites ({favoritesCount})
                 </NavLink>
+
                 <NavLink to="/cart" className={styles.link}>
                     Cart ({cartCount})
                 </NavLink>
+
                 <NavLink to="/orders" className={styles.link}>
                     Orders
                 </NavLink>
+
+                <button type="button" onClick={onLogout} className={styles.link}>
+                    Logout
+                </button>
             </nav>
         </header>
     )
