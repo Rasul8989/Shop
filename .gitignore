@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 .git-empty-backup/
 .idea.zip
+node_modules
+.env

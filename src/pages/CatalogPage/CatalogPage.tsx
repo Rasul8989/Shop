@@ -1,15 +1,32 @@
-import useDebounce from '../../hooks/useDebounce'
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { useGetProductsQuery } from '../../features/products/productsApi'
+import useDebounce from '../../hooks/useDebounce'
+import { getProducts } from '../../api/productsApi'
+import type { Product, SortOrder } from '../../types/product'
 import EmptyState from '../../components/EmptyState/EmptyState'
 import Loader from '../../components/Loader/Loader'
 import ProductGrid from '../../components/ProductGrid/ProductGrid'
-import type { SortOrder } from '../../types/product'
 import styles from './CatalogPage.module.css'
 
 function CatalogPage() {
-    const { data, isLoading, isError } = useGetProductsQuery()
+    const [data, setData] = useState<Product[]>([])
+    const [isLoading, setIsLoading] = useState(true)
+    const [isError, setIsError] = useState(false)
+
+    useEffect(() => {
+        async function loadProducts() {
+            try {
+                const products = await getProducts()
+                setData(products)
+            } catch {
+                setIsError(true)
+            } finally {
+                setIsLoading(false)
+            }
+        }
+
+        loadProducts()
+    }, [])
 
     const [searchParams, setSearchParams] = useSearchParams()
 

@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { useState } from 'react'
+import authApi from '../api/authApi'
 
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -20,17 +21,24 @@ export default function SignUp({ onRegistered }: SignUpProps) {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
 
-    const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
+    const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault()
 
-        const user = {
-            name,
-            email,
+        try {
+            const response = await authApi.post('/register', {
+                name,
+                email,
+                password,
+            })
+
+            localStorage.setItem('token', response.data.token)
+            localStorage.setItem('user', JSON.stringify(response.data.user))
+
+            onRegistered()
+        } catch (error) {
+            console.error(error)
+            alert('Ошибка регистрации. Возможно, такой пользователь уже существует.')
         }
-
-        localStorage.setItem('user', JSON.stringify(user))
-
-        onRegistered()
     }
 
     return (
